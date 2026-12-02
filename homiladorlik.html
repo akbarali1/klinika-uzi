@@ -555,6 +555,37 @@
             font-weight: 700;
         }
 
+        /* Yurakcha urishi */
+        .calc .heart {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-top: 8px;
+            padding: 9px 12px;
+            border-radius: 16px;
+            background: #FFF3EE;
+            font-size: .85rem;
+            line-height: 1.35;
+        }
+        .calc .heart-ico {
+            flex: none;
+            width: 22px; height: 22px;
+            margin-top: 1px;
+            color: #F27C6A;
+        }
+        .calc .heart-ico svg {
+            width: 100%; height: 100%;
+            fill: currentColor; stroke: currentColor; stroke-width: 2;
+            animation: beat 1.1s ease-in-out infinite;
+        }
+        @keyframes beat {
+            0%, 40%, 100% { transform: scale(1); }
+            20% { transform: scale(1.18); }
+        }
+        .calc .heart .h-info { color: var(--plum-soft); }
+        .calc .heart .h-main { font-weight: 700; margin-top: 1px; }
+        .calc .heart .h-note { color: #9A8FB0; font-size: .76rem; font-style: italic; margin-top: 2px; }
+
         .calc .track { margin-top: 16px; }
         .calc .bar { position: relative; height: 14px; border-radius: 999px; background: var(--lavender); }
         .calc .bar .done {
@@ -565,10 +596,16 @@
         }
         .calc .bar .band {
             position: absolute;
-            top: -4px; bottom: -4px;
-            border-radius: 6px;
+            top: -4px; bottom: 50%;
+            border-radius: 6px 6px 2px 2px;
             background: rgba(244, 169, 138, .45);
             border: 1.5px solid #F4A98A;
+        }
+        .calc .bar .band.dop {
+            top: 50%; bottom: -4px;
+            border-radius: 2px 2px 6px 6px;
+            background: rgba(134, 203, 177, .5);
+            border-color: #5FB896;
         }
         .calc .bar .dot {
             position: absolute;
@@ -588,7 +625,8 @@
             font-weight: 700;
             color: #9A8FB0;
         }
-        .calc .legend { margin-top: 2px; font-size: .8rem; color: var(--plum-soft); display: flex; align-items: center; gap: 6px; }
+        .calc .legend { margin-top: 2px; font-size: .8rem; color: var(--plum-soft); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+        .calc .legend i.dop { margin-left: 8px; background: rgba(134, 203, 177, .5); border-color: #5FB896; }
         .calc .legend i {
             display: inline-block;
             width: 14px; height: 10px;
@@ -635,6 +673,18 @@
         }
         .calc .plan li b { display: block; }
         .calc .plan li .when { text-align: right; font-weight: 600; color: var(--plum-soft); }
+        .calc .plan li.dop { border-color: #9ED6C1; }
+        .calc .plan li .tag {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 0 7px;
+            border-radius: 999px;
+            background: #FFEDE5;
+            font-size: .72rem;
+            font-weight: 700;
+            vertical-align: 1px;
+        }
+        .calc .plan li.dop .tag { background: #E6F5EF; }
         .calc .plan li.past { opacity: .5; }
         .calc .plan li.current { border-style: solid; border-color: #F4A98A; background: #FFEDE5; }
         .calc .plan li.next { border-style: solid; border-color: var(--plum-soft); }
@@ -708,7 +758,7 @@
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
         @media (prefers-reduced-motion: reduce) {
-            .scan .photo, .btn::before, .toy { animation: none; }
+            .scan .photo, .btn::before, .toy, .calc .heart-ico svg { animation: none; }
             .btn::before { display: none; }
         }
     </style>
@@ -868,7 +918,7 @@
         <span class="ico"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>
         <span>
             <b data-i18n="linkTitle">Necha haftadasiz?</b>
-            <small data-i18n="linkSub">Tug‘ish sanasi va skrining vaqtini hisoblang</small>
+            <small data-i18n="linkSub">Tug‘ish sanasi, skrining va doppler vaqtini hisoblang</small>
         </span>
         <span class="arr" aria-hidden="true">↓</span>
     </a>
@@ -920,7 +970,7 @@
 
 
         <h2 id="calcTitle" data-i18n="calcTitle">Homiladorlik haftasi kalkulyatori</h2>
-        <p class="lead" data-i18n="lead">Oxirgi hayz boshlangan kunni kiriting — hozir nechanchi haftada ekaningiz, tug‘ishning taxminiy sanasi va keyingi skrining vaqtini ko‘rsatamiz.</p>
+        <p class="lead" data-i18n="lead">Oxirgi hayz boshlangan kunni kiriting — hozir nechanchi haftada ekaningiz, tug‘ishning taxminiy sanasi, skrining va doppler vaqtlarini ko‘rsatamiz.</p>
 
         <div class="picker">
             <div class="picker-label" id="lmpLabel" data-i18n="label">Oxirgi hayzning birinchi kuni</div>
@@ -955,10 +1005,19 @@
                 <div class="tri" id="tri"></div>
             </div>
 
+            <div class="heart">
+                <span class="heart-ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+                <div>
+                    <div class="h-info" data-i18n="heartInfo">Homila yurakchasi taxminan 6 haftalikdan ura boshlaydi.</div>
+                    <div class="h-main" id="heartMain"></div>
+                    <div class="h-note" data-i18n="heartNote">Bu taxminiy hisob — aniq vaqtni faqat UZI ko‘rsatadi.</div>
+                </div>
+            </div>
+
             <div class="track" aria-hidden="true">
                 <div class="bar" id="bar"><div class="done" id="done"></div></div>
                 <div class="scale"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
-                <div class="legend"><i></i><span data-i18n="legend">skrining vaqtlari</span></div>
+                <div class="legend"><i></i><span data-i18n="legend">skrining</span><i class="dop"></i><span data-i18n="legendDop">doppler</span></div>
             </div>
 
             <div class="tiles">
@@ -968,7 +1027,7 @@
                     <div class="s" id="left"></div>
                 </div>
                 <div class="tile">
-                    <div class="k" data-i18n="nextLabel">Keyingi skrining</div>
+                    <div class="k" data-i18n="nextLabel">Keyingi tekshiruv</div>
                     <div class="v" id="nextName"></div>
                     <div class="s" id="nextWhen"></div>
                     <div class="s" id="nextIn"></div>
@@ -976,7 +1035,7 @@
                 </div>
             </div>
 
-            <h3 data-i18n="planTitle">Skrininglar rejasi</h3>
+            <h3 data-i18n="planTitle">Tekshiruvlar rejasi</h3>
             <ul class="plan" id="plan"></ul>
 
             <div class="social">
@@ -1003,16 +1062,23 @@
     document.getElementById('year').textContent = new Date().getFullYear();
 
     /* ================================================================
-       TIBBIY MA'LUMOT — Asila Abdumajidovna tasdiqlashi kerak.
+       TIBBIY MA'LUMOT — Asila Abdumajidovna bergan jadval.
        Haftalar homiladorlik muddati (oxirgi hayzdan boshlab) bo'yicha.
-       from — oyna boshlanadigan hafta (from+0 kun),
-       to   — oyna tugaydigan hafta (to+0 kun, shu kun ham kiradi).
+       from — oyna boshlanadigan hafta (from-hafta 0-kuni),
+       to   — oyna tugaydigan hafta, butun hafta kiradi (to-hafta 6-kuni).
+       Bitta hafta bo'lsa from = to.
+       type: 'scr' — skrining, 'dop' — doppler tekshiruvi
        ================================================================ */
+    // Oynaning oxirgi kuni (to-haftaning 6-kuni), oxirgi hayzdan boshlab
+    function lastDay(s) { return s.to * 7 + 6; }
+    var HEART_DAYS = 6 * 7;             // yurakcha taxminan 6 haftalikdan uradi
     var PREGNANCY_DAYS = 280;           // 40 hafta (Negele qoidasi)
     var SCREENINGS = [
-        { from: 11, to: 14, uz: '1-skrining', ru: '1-й скрининг' },
-        { from: 18, to: 21, uz: '2-skrining', ru: '2-й скрининг' },
-        { from: 30, to: 34, uz: '3-skrining', ru: '3-й скрининг' }
+        { type: 'scr', from: 12, to: 14, uz: '1-skrining', ru: '1-й скрининг' },
+        { type: 'scr', from: 17, to: 18, uz: '2-skrining', ru: '2-й скрининг' },
+        { type: 'scr', from: 22, to: 23, uz: '3-skrining', ru: '3-й скрининг' },
+        { type: 'dop', from: 26, to: 26, uz: '1-doppler',  ru: '1-й допплер' },
+        { type: 'dop', from: 32, to: 33, uz: '2-doppler',  ru: '2-й допплер' }
     ];
     // Trimestrlar: 1-trimestr 0–13 hafta, 2-trimestr 14–27, 3-trimestr 28+
     var TRIMESTER_STARTS = [0, 14, 28];
@@ -1034,9 +1100,9 @@
             mapYandex: 'Yandex xaritada ochish',
 
             linkTitle: 'Necha haftadasiz?',
-            linkSub: 'Tug‘ish sanasi va skrining vaqtini hisoblang',
+            linkSub: 'Tug‘ish sanasi, skrining va doppler vaqtini hisoblang',
             calcTitle: 'Homiladorlik haftasi kalkulyatori',
-            lead: 'Oxirgi hayz boshlangan kunni kiriting — hozir nechanchi haftada ekaningiz, tug‘ishning taxminiy sanasi va keyingi skrining vaqtini ko‘rsatamiz.',
+            lead: 'Oxirgi hayz boshlangan kunni kiriting — hozir nechanchi haftada ekaningiz, tug‘ishning taxminiy sanasi, skrining va doppler vaqtlarini ko‘rsatamiz.',
             label: 'Oxirgi hayzning birinchi kuni',
             pick: 'Sanani tanlang',
             prevMonth: 'Oldingi oy',
@@ -1044,11 +1110,14 @@
             go: 'Hisoblash',
             nowLabel: 'Siz hozir',
             weekSuffix: '-haftadasiz',
-            legend: 'skrining vaqtlari',
+            legend: 'skrining',
+            legendDop: 'doppler',
+            tagScr: 'Skrining',
+            tagDop: 'Doppler',
             eddLabel: 'Tug‘ishning taxminiy sanasi',
-            nextLabel: 'Keyingi skrining',
+            nextLabel: 'Keyingi tekshiruv',
             nowBadge: 'Hozir aynan shu vaqt!',
-            planTitle: 'Skrininglar rejasi',
+            planTitle: 'Tekshiruvlar rejasi',
             ctaTg: 'Yozilish',
             ctaCall: 'Qo‘ng‘iroq',
             note: 'Natija taxminiy va 28 kunlik muntazam hayz sikliga asoslangan. Aniq muddatni UZI tekshiruvi va shifokor belgilaydi. Kiritilgan sana faqat sizning telefoningizda saqlanadi.',
@@ -1061,10 +1130,17 @@
             exact: function (w, d) { return w + ' hafta ' + d + ' kun'; },
             tri: function (n) { return n + '-trimestr'; },
             left: function (n) { return n > 0 ? 'Yana ' + n + ' kun qoldi' : (n === 0 ? 'Bugun!' : 'Taxminiy sana ' + (-n) + ' kun oldin o‘tgan'); },
-            weeks: function (a, b) { return a + '–' + b + ' hafta'; },
+            weeks: function (a, b) { return (a === b ? a : a + '–' + b) + ' hafta'; },
             inDays: function (n) { return n + ' kundan keyin boshlanadi'; },
             untilEnd: function (n) { return 'Muddat tugashiga ' + n + ' kun qoldi'; },
-            allDone: 'Rejadagi skrininglar o‘tdi',
+            allDone: 'Rejadagi tekshiruvlar o‘tdi',
+            heartInfo: 'Homila yurakchasi taxminan 6 haftalikdan ura boshlaydi.',
+            heartNote: 'Bu taxminiy hisob — aniq vaqtni faqat UZI ko‘rsatadi.',
+            heart: function (date, n) {
+                if (n > 0) return 'Farzandingiz yurakchasi taxminan ' + date + ' kuni ura boshlaydi. Yana ' + n + ' kun qoldi.';
+                if (n === 0) return 'Farzandingiz yurakchasi taxminan bugun ura boshlaydi!';
+                return 'Farzandingiz yurakchasi taxminan ' + date + ' kundan beri uryapti. Shundan beri ' + (-n) + ' kun o‘tdi.';
+            },
             allDoneSub: 'Keyingi tekshiruvlar bo‘yicha shifokoringiz tavsiyasiga amal qiling.',
             errEmpty: 'Iltimos, avval sanani tanlang.'
         },
@@ -1082,9 +1158,9 @@
             mapYandex: 'Открыть в Яндекс Картах',
 
             linkTitle: 'Какой у вас срок?',
-            linkSub: 'Рассчитайте дату родов и время скрининга',
+            linkSub: 'Рассчитайте дату родов, время скрининга и допплера',
             calcTitle: 'Калькулятор срока беременности',
-            lead: 'Укажите первый день последних месячных — покажем текущую неделю беременности, предполагаемую дату родов и когда следующий скрининг.',
+            lead: 'Укажите первый день последних месячных — покажем текущую неделю беременности, предполагаемую дату родов, сроки скринингов и допплера.',
             label: 'Первый день последних месячных',
             pick: 'Выберите дату',
             prevMonth: 'Предыдущий месяц',
@@ -1092,11 +1168,14 @@
             go: 'Рассчитать',
             nowLabel: 'Сейчас у вас',
             weekSuffix: '-я неделя',
-            legend: 'время скринингов',
+            legend: 'скрининг',
+            legendDop: 'допплер',
+            tagScr: 'Скрининг',
+            tagDop: 'Допплер',
             eddLabel: 'Предполагаемая дата родов',
-            nextLabel: 'Следующий скрининг',
+            nextLabel: 'Следующее обследование',
             nowBadge: 'Самое время сейчас!',
-            planTitle: 'План скринингов',
+            planTitle: 'План обследований',
             ctaTg: 'Записаться',
             ctaCall: 'Позвонить',
             note: 'Результат приблизительный и рассчитан для регулярного цикла 28 дней. Точный срок определяют УЗИ и врач. Введённая дата хранится только на вашем телефоне.',
@@ -1109,10 +1188,17 @@
             exact: function (w, d) { return w + ' нед. ' + d + ' дн.'; },
             tri: function (n) { return n + '-й триместр'; },
             left: function (n) { return n > 0 ? 'Осталось ' + n + ' дн.' : (n === 0 ? 'Сегодня!' : 'Предполагаемая дата прошла ' + (-n) + ' дн. назад'); },
-            weeks: function (a, b) { return a + '–' + b + ' нед.'; },
+            weeks: function (a, b) { return (a === b ? a : a + '–' + b) + ' нед.'; },
             inDays: function (n) { return 'Начнётся через ' + n + ' дн.'; },
             untilEnd: function (n) { return 'До конца срока ' + n + ' дн.'; },
-            allDone: 'Плановые скрининги пройдены',
+            allDone: 'Плановые обследования пройдены',
+            heartInfo: 'Сердечко малыша начинает биться примерно с 6 недель.',
+            heartNote: 'Это приблизительный расчёт — точно покажет только УЗИ.',
+            heart: function (date, n) {
+                if (n > 0) return 'Сердечко вашего малыша начнёт биться примерно ' + date + '. Осталось ' + n + ' дн.';
+                if (n === 0) return 'Сердечко вашего малыша начинает биться примерно сегодня!';
+                return 'Сердечко вашего малыша бьётся примерно с ' + date + '. Уже ' + (-n) + ' дн.';
+            },
             allDoneSub: 'Дальнейшие обследования — по рекомендации вашего врача.',
             errEmpty: 'Пожалуйста, сначала выберите дату.'
         }
@@ -1231,6 +1317,8 @@
         $('weekNum').textContent = w + 1;
         $('exact').textContent = L.exact(w, d);
         $('tri').textContent = L.tri(tri);
+        var heartDay = lmp + HEART_DAYS * DAY;
+        $('heartMain').textContent = L.heart(fmt(heartDay), Math.round((heartDay - today) / DAY));
         $('edd').textContent = fmt(edd);
         $('left').textContent = L.left(Math.round((edd - today) / DAY));
 
@@ -1241,9 +1329,9 @@
         $('done').style.width = pct(days) + '%';
         SCREENINGS.forEach(function (s) {
             var b = document.createElement('div');
-            b.className = 'band';
+            b.className = 'band' + (s.type === 'dop' ? ' dop' : '');
             b.style.left = pct(s.from * 7) + '%';
-            b.style.width = (pct(s.to * 7) - pct(s.from * 7)) + '%';
+            b.style.width = (pct(lastDay(s) + 1) - pct(s.from * 7)) + '%';
             bar.appendChild(b);
         });
         var dot = document.createElement('div');
@@ -1256,23 +1344,31 @@
         plan.innerHTML = '';
         var next = null;
         SCREENINGS.forEach(function (s) {
-            var start = lmp + s.from * 7 * DAY, end = lmp + s.to * 7 * DAY;
-            var state = days > s.to * 7 ? 'past' : (days >= s.from * 7 ? 'current' : 'future');
+            var start = lmp + s.from * 7 * DAY, end = lmp + lastDay(s) * DAY;
+            var state = days > lastDay(s) ? 'past' : (days >= s.from * 7 ? 'current' : 'future');
             if (!next && state !== 'past') {
-                next = { s: s, start: start, end: end, state: state };
+                next = { s: s, names: [], start: start, end: end, state: state };
+            }
+            // Bir xil muddatdagi tekshiruvlar birga "keyingi" bo'ladi
+            if (next && s.from === next.s.from && s.to === next.s.to) {
+                next.names.push(s[lang]);
                 if (state === 'future') state = 'next';
             }
             var li = document.createElement('li');
-            li.className = state;
+            li.className = state + (s.type === 'dop' ? ' dop' : '');
             li.innerHTML = '<span><b></b><span class="w"></span></span><span class="when"></span>';
             li.querySelector('b').textContent = s[lang];
+            var tag = document.createElement('span');
+            tag.className = 'tag';
+            tag.textContent = s.type === 'dop' ? L.tagDop : L.tagScr;
+            li.querySelector('b').appendChild(tag);
             li.querySelector('.w').textContent = L.weeks(s.from, s.to);
             li.querySelector('.when').textContent = fmtShort(start) + ' — ' + fmtShort(end);
             plan.appendChild(li);
         });
 
         if (next) {
-            $('nextName').textContent = next.s[lang] + ' · ' + L.weeks(next.s.from, next.s.to);
+            $('nextName').textContent = next.names.join(' + ') + ' · ' + L.weeks(next.s.from, next.s.to);
             $('nextWhen').textContent = fmt(next.start) + ' — ' + fmt(next.end);
             $('nextIn').textContent = next.state === 'current'
                 ? L.untilEnd(Math.round((next.end - today) / DAY))

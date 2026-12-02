@@ -1136,10 +1136,12 @@
             allDone: 'Rejadagi tekshiruvlar o‘tdi',
             heartInfo: 'Homila yurakchasi taxminan 6 haftalikdan ura boshlaydi.',
             heartNote: 'Bu taxminiy hisob — aniq vaqtni faqat UZI ko‘rsatadi.',
-            heart: function (date, n) {
-                if (n > 0) return 'Farzandingiz yurakchasi taxminan ' + date + ' kuni ura boshlaydi. Yana ' + n + ' kun qoldi.';
+            // d — Date; "2026-yil 29-noyabrdan" ko'rinishida yoziladi
+            heart: function (d, n) {
+                var date = d.getUTCFullYear() + '-yil ' + d.getUTCDate() + '-' + this.months[d.getUTCMonth()];
+                if (n > 0) return 'Farzandingiz yurakchasi taxminan ' + date + 'da ura boshlaydi. Yana ' + n + ' kun qoldi.';
                 if (n === 0) return 'Farzandingiz yurakchasi taxminan bugun ura boshlaydi!';
-                return 'Farzandingiz yurakchasi taxminan ' + date + ' kundan beri uryapti. Shundan beri ' + (-n) + ' kun o‘tdi.';
+                return 'Farzandingiz yurakchasi taxminan ' + date + 'dan beri uryapti. Shundan beri ' + (-n) + ' kun o‘tdi.';
             },
             allDoneSub: 'Keyingi tekshiruvlar bo‘yicha shifokoringiz tavsiyasiga amal qiling.',
             errEmpty: 'Iltimos, avval sanani tanlang.'
@@ -1194,7 +1196,8 @@
             allDone: 'Плановые обследования пройдены',
             heartInfo: 'Сердечко малыша начинает биться примерно с 6 недель.',
             heartNote: 'Это приблизительный расчёт — точно покажет только УЗИ.',
-            heart: function (date, n) {
+            heart: function (d, n) {
+                var date = d.getUTCDate() + ' ' + this.months[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ' г';
                 if (n > 0) return 'Сердечко вашего малыша начнёт биться примерно ' + date + '. Осталось ' + n + ' дн.';
                 if (n === 0) return 'Сердечко вашего малыша начинает биться примерно сегодня!';
                 return 'Сердечко вашего малыша бьётся примерно с ' + date + '. Уже ' + (-n) + ' дн.';
@@ -1318,7 +1321,7 @@
         $('exact').textContent = L.exact(w, d);
         $('tri').textContent = L.tri(tri);
         var heartDay = lmp + HEART_DAYS * DAY;
-        $('heartMain').textContent = L.heart(fmt(heartDay), Math.round((heartDay - today) / DAY));
+        $('heartMain').textContent = L.heart(new Date(heartDay), Math.round((heartDay - today) / DAY));
         $('edd').textContent = fmt(edd);
         $('left').textContent = L.left(Math.round((edd - today) / DAY));
 

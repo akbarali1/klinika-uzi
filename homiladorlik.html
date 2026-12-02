@@ -92,8 +92,11 @@
             width: 100%;
             max-width: 400px;
             display: grid;
+            grid-template-columns: minmax(0, 1fr);
             gap: 18px;
         }
+        .page > * { min-width: 0; }
+        h1, h2, .role, .address, .calc-link b, .calc-link small { overflow-wrap: anywhere; }
 
         /* Fondagi bolajon rasmchalar */
         .nursery {
@@ -266,7 +269,7 @@
             box-shadow: 0 8px 18px -10px rgba(62, 44, 92, .6);
         }
         .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -10px rgba(62, 44, 92, .7); }
-                .btn span { position: relative; z-index: 1; white-space: nowrap; }
+        .btn span { position: relative; z-index: 1; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
         /* Tugma chekkasidagi rasmcha */
         .btn .btn-toy {
@@ -631,7 +634,7 @@
             font-size: .92rem;
         }
         .calc .plan li b { display: block; }
-        .calc .plan li .when { text-align: right; font-weight: 600; color: var(--plum-soft); white-space: nowrap; }
+        .calc .plan li .when { text-align: right; font-weight: 600; color: var(--plum-soft); }
         .calc .plan li.past { opacity: .5; }
         .calc .plan li.current { border-style: solid; border-color: #F4A98A; background: #FFEDE5; }
         .calc .plan li.next { border-style: solid; border-color: var(--plum-soft); }
@@ -660,10 +663,16 @@
             .scan { width: 200px; height: 200px; }
             h1 { font-size: 1.6rem; }
             .calc .now .big { font-size: 2.9rem; }
-            .calc .pick-row { flex-direction: column; }
-            .calc .go { padding: 14px; }
             .calc .plan li { flex-direction: column; align-items: flex-start; gap: 2px; }
             .calc .plan li .when { text-align: left; }
+        }
+
+        /* Telefon: sana maydoni va tugma bir qatorda sig'sin */
+        @media (max-width: 440px) {
+            .calc .field { padding-left: 14px; gap: 8px; }
+            .calc .field-ico { display: none; }
+            .calc .field-text { white-space: normal; overflow: visible; line-height: 1.25; }
+            .calc .go { padding: 0 16px; }
         }
 
         /* Kompyuter: profil va kalkulyator yonma-yon */

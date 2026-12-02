@@ -401,24 +401,24 @@
             font-family: 'Fredoka', sans-serif;
             font-weight: 600;
             font-size: 1.1rem;
-            margin-top: 22px;
+            margin-top: 16px;
         }
-        .calc .lead { color: var(--plum-soft); margin-top: 6px; font-size: .95rem; }
+        .calc .lead { color: var(--plum-soft); margin-top: 4px; font-size: .95rem; line-height: 1.4; }
 
         /* O'zimizning sana tanlagich */
-        .calc .picker { margin-top: 18px; }
+        .calc .picker { margin-top: 12px; }
         .calc .pick-row { display: flex; gap: 10px; align-items: stretch; }
         .calc .pick-row .field { flex: 1; min-width: 0; }
         .calc .field-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .calc .picker-label { font-weight: 700; font-size: .95rem; margin-bottom: 8px; }
+        .calc .picker-label { font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
 
         .calc .field {
             width: 100%;
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 10px 14px 10px 10px;
-            border-radius: 20px;
+            padding: 7px 14px 7px 8px;
+            border-radius: 18px;
             border: 2px solid transparent;
             background:
                 linear-gradient(var(--white), var(--white)) padding-box,
@@ -434,7 +434,7 @@
         .calc .field.empty .field-text { color: #9A8FB0; font-weight: 600; }
         .calc .field-ico {
             flex: none;
-            width: 40px; height: 40px;
+            width: 34px; height: 34px;
             display: grid;
             place-items: center;
             border-radius: 14px;
@@ -442,7 +442,7 @@
             color: #F4A98A;
         }
         .calc .field-ico svg {
-            width: 26px; height: 26px;
+            width: 22px; height: 22px;
             fill: none; stroke: currentColor; stroke-width: 2.8;
             stroke-linecap: round; stroke-linejoin: round;
         }
@@ -450,9 +450,9 @@
         .calc .field[aria-expanded="true"] .field-arr { transform: rotate(180deg); }
 
         .calc .cal {
-            margin-top: 10px;
-            padding: 14px 12px 12px;
-            border-radius: 24px;
+            margin-top: 8px;
+            padding: 10px 12px 10px;
+            border-radius: 22px;
             background:
                 radial-gradient(circle at 0% 0%, #FFE9DF 0, transparent 45%),
                 radial-gradient(circle at 100% 100%, #DDF2EA 0, transparent 50%),
@@ -466,7 +466,7 @@
         .calc .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .calc .cal-month { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.1rem; }
         .calc .cal-nav {
-            width: 38px; height: 38px;
+            width: 32px; height: 32px;
             border: 0;
             border-radius: 50%;
             background: var(--white);
@@ -476,20 +476,20 @@
             box-shadow: 0 2px 6px rgba(62, 44, 92, .15);
         }
         .calc .cal-nav:disabled { opacity: .35; cursor: default; box-shadow: none; }
-        .calc .cal-week, .calc .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+        .calc .cal-week, .calc .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px 4px; }
         .calc .cal-week {
-            margin-top: 12px;
+            margin-top: 8px;
             font-size: .72rem;
             font-weight: 700;
             text-align: center;
             color: var(--plum-soft);
             text-transform: uppercase;
         }
-        .calc .cal-grid { margin-top: 6px; }
+        .calc .cal-grid { margin-top: 4px; }
         .calc .cal-grid button {
-            aspect-ratio: 1;
+            height: 34px;
             border: 0;
-            border-radius: 50%;
+            border-radius: 999px;
             background: transparent;
             font: 600 .95rem 'Nunito Sans', sans-serif;
             color: var(--plum);
@@ -527,35 +527,35 @@
         .calc .error { margin-top: 10px; color: #B42318; font-weight: 600; font-size: .9rem; }
         .calc [hidden] { display: none !important; }
 
-        .calc .result { margin-top: 22px; }
+        .calc .result { margin-top: 14px; }
 
         .calc .now {
             text-align: center;
-            padding: 22px 16px 18px;
-            border-radius: 26px;
+            padding: 14px 16px 12px;
+            border-radius: 22px;
             background: var(--lavender);
         }
         .calc .now .label { font-weight: 700; color: var(--plum-soft); font-size: .9rem; }
         .calc .now .big {
             font-family: 'Fredoka', sans-serif;
             font-weight: 600;
-            font-size: 3.4rem;
+            font-size: 2.8rem;
             line-height: 1;
-            margin-top: 6px;
+            margin-top: 4px;
         }
         .calc .now .big small { font-size: 1.3rem; font-weight: 500; }
-        .calc .now .exact { margin-top: 8px; font-weight: 600; }
+        .calc .now .exact { margin-top: 4px; font-weight: 600; }
         .calc .now .tri {
             display: inline-block;
-            margin-top: 10px;
-            padding: 4px 12px;
+            margin-top: 6px;
+            padding: 3px 12px;
             border-radius: 999px;
             background: var(--white);
             font-size: .85rem;
             font-weight: 700;
         }
 
-        .calc .track { margin-top: 22px; }
+        .calc .track { margin-top: 16px; }
         .calc .bar { position: relative; height: 14px; border-radius: 999px; background: var(--lavender); }
         .calc .bar .done {
             position: absolute;
@@ -583,12 +583,12 @@
         .calc .scale {
             display: flex;
             justify-content: space-between;
-            margin-top: 8px;
+            margin-top: 5px;
             font-size: .75rem;
             font-weight: 700;
             color: #9A8FB0;
         }
-        .calc .legend { margin-top: 6px; font-size: .8rem; color: var(--plum-soft); display: flex; align-items: center; gap: 6px; }
+        .calc .legend { margin-top: 2px; font-size: .8rem; color: var(--plum-soft); display: flex; align-items: center; gap: 6px; }
         .calc .legend i {
             display: inline-block;
             width: 14px; height: 10px;
@@ -597,16 +597,16 @@
             border: 1.5px solid #F4A98A;
         }
 
-        .calc .tiles { display: grid; gap: 10px; margin-top: 20px; }
-        .calc .tile { padding: 14px 16px; border-radius: 20px; background: #FFEDE5; }
+        .calc .tiles { display: grid; gap: 8px; margin-top: 12px; }
+        .calc .tile { padding: 10px 14px; border-radius: 18px; background: #FFEDE5; }
         .calc .tile.mint { background: #E6F5EF; }
         .calc .tile .k { font-size: .85rem; font-weight: 700; color: var(--plum-soft); }
         .calc .tile .v {
             font-family: 'Fredoka', sans-serif;
             font-weight: 600;
-            font-size: 1.3rem;
-            line-height: 1.25;
-            margin-top: 2px;
+            font-size: 1.2rem;
+            line-height: 1.2;
+            margin-top: 1px;
         }
         .calc .tile .s { font-size: .9rem; margin-top: 2px; }
         .calc #nextIn { font-weight: 700; }
@@ -622,14 +622,14 @@
             font-weight: 700;
         }
 
-        .calc .plan { list-style: none; padding: 0; margin-top: 10px; display: grid; gap: 8px; }
+        .calc .plan { list-style: none; padding: 0; margin-top: 8px; display: grid; gap: 6px; }
         .calc .plan li {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            padding: 10px 14px;
-            border-radius: 16px;
+            padding: 7px 12px;
+            border-radius: 14px;
             border: 2px dashed var(--lilac);
             font-size: .92rem;
         }
@@ -639,12 +639,12 @@
         .calc .plan li.current { border-style: solid; border-color: #F4A98A; background: #FFEDE5; }
         .calc .plan li.next { border-style: solid; border-color: var(--plum-soft); }
 
-        .calc .social { margin-top: 18px; }
+        .calc .social { margin-top: 14px; }
 
         .calc .note {
-            margin-top: 18px;
-            padding: 12px 14px;
-            border-radius: 16px;
+            margin-top: 14px;
+            padding: 9px 12px;
+            border-radius: 14px;
             background: var(--lavender);
             font-size: .82rem;
             color: var(--plum-soft);
@@ -662,7 +662,7 @@
             .card { padding: 28px 18px 20px; border-radius: 28px; }
             .scan { width: 200px; height: 200px; }
             h1 { font-size: 1.6rem; }
-            .calc .now .big { font-size: 2.9rem; }
+            .calc .now .big { font-size: 2.5rem; }
             .calc .plan li { flex-direction: column; align-items: flex-start; gap: 2px; }
             .calc .plan li .when { text-align: left; }
         }
@@ -685,12 +685,12 @@
                 gap: 28px;
             }
             .page > .card:first-child { position: sticky; top: 24px; }
-            .calc { padding: 42px 48px 34px; }
-            .calc h2 { font-size: 2.1rem; }
+            .calc { padding: 30px 48px 26px; }
+            .calc h2 { font-size: 1.9rem; }
             .calc .lead { font-size: 1.05rem; max-width: 620px; }
-            .calc .field { font-size: 1.15rem; padding-top: 12px; padding-bottom: 12px; }
+            .calc .field { font-size: 1.12rem; padding-top: 8px; padding-bottom: 8px; }
             .calc .go { font-size: 1.1rem; padding: 0 32px; }
-            .calc .now .big { font-size: 4.4rem; }
+            .calc .now .big { font-size: 3.4rem; }
             .calc .tiles { grid-template-columns: 1fr 1fr; }
             .calc .social { max-width: 420px; }
         }
@@ -980,7 +980,7 @@
             <ul class="plan" id="plan"></ul>
 
             <div class="social">
-                <a href="https://t.me/asila_abdumajidovna" target="_blank" rel="noopener" class="btn btn-telegram" data-goal="calc_telegram">
+                <a href="https://t.me/agm_medchilonzor" target="_blank" rel="noopener" class="btn btn-telegram" data-goal="calc_telegram">
                     <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm4.96 7.22c.1 0 .32.02.47.14.12.1.15.23.17.33.02.09.04.3.02.47-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.07-1.22-.46-1.9-.9-1.05-.7-1.65-1.13-2.67-1.8-1.19-.78-.42-1.21.26-1.91.17-.19 3.24-2.98 3.3-3.23 0-.03.02-.15-.05-.21-.07-.06-.18-.04-.25-.03-.1.03-1.8 1.14-5.06 3.35-.48.33-.91.49-1.3.48-.43-.01-1.25-.24-1.87-.44-.75-.25-1.35-.37-1.3-.79.03-.22.33-.44.9-.66 3.5-1.53 5.83-2.53 7-3.02 3.33-1.38 4.02-1.62 4.47-1.63z"/></svg>
                     <span data-i18n="ctaTg">Yozilish</span>
                     <svg class="btn-toy" aria-hidden="true"><use href="#i-sun"/></svg>

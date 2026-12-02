@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Homiladorlik haftasi kalkulyatori | Asila Abdumajidovna</title>
+    <meta name="description" content="Oxirgi hayz sanasini kiriting: hozir nechanchi haftadasiz, tug'ishning taxminiy sanasi va keyingi skrining qachon ekanini bilib oling.">
+    <!-- Shifokor tasdiqlamaguncha qidiruv tizimlariga chiqmasin. Tasdiqlangach "index, follow" qiling. -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#F1ECFA">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://uzi-klinika.akbarali.uz/homiladorlik">
+    <meta property="og:title" content="Homiladorlik haftasi kalkulyatori">
+    <meta property="og:description" content="Nechanchi haftadasiz, tug'ish sanasi va keyingi skrining — bir zumda.">
+    <meta property="og:image" content="https://uzi-klinika.akbarali.uz/og-image.jpg">
+    <meta property="og:locale" content="uz_UZ">
+    <meta property="og:locale:alternate" content="ru_RU">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        var METRIKA_ID = 114822932;
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114822932', 'ym');
+
+        ym(114822932, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114822932" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --lavender: #F1ECFA;
+            --lilac: #D9CCF2;
+            --plum: #3E2C5C;
+            --plum-soft: #6E5E8C;
+            --peach: #FFC7AE;
+            --peach-bg: #FFEDE5;
+            --mint: #CDEBDF;
+            --mint-bg: #E6F5EF;
+            --white: #FFFFFF;
+            --telegram: #3B82F6;
+        }
+
+        * { box-sizing: border-box; margin: 0; }
+
+        body {
+            font-family: 'Nunito Sans', system-ui, sans-serif;
+            color: var(--plum);
+            background:
+                radial-gradient(circle at 15% 10%, #FFE9DF 0, transparent 38%),
+                radial-gradient(circle at 90% 85%, #DDF2EA 0, transparent 40%),
+                var(--lavender);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 32px 14px;
+            line-height: 1.5;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            background: var(--white);
+            border-radius: 36px;
+            padding: 30px 24px 22px;
+            box-shadow: 0 24px 60px -28px rgba(62, 44, 92, 0.35);
+        }
+
+        .draft {
+            margin: -6px 0 18px;
+            padding: 8px 12px;
+            border-radius: 14px;
+            background: #FFF4D6;
+            color: #7A5B00;
+            font-size: .8rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--plum-soft);
+            font-weight: 700;
+            font-size: .85rem;
+            text-decoration: none;
+        }
+        .back:hover { color: var(--plum); }
+
+        .lang {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            display: flex;
+            padding: 3px;
+            border-radius: 999px;
+            background: var(--lavender);
+        }
+        .lang button {
+            border: 0;
+            background: transparent;
+            font: 700 .75rem 'Nunito Sans', sans-serif;
+            color: var(--plum-soft);
+            padding: 4px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .lang button[aria-pressed="true"] {
+            background: var(--white);
+            color: var(--plum);
+            box-shadow: 0 1px 4px rgba(62, 44, 92, .2);
+        }
+
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: 1.7rem;
+            line-height: 1.15;
+            margin-top: 14px;
+        }
+
+        .lead { color: var(--plum-soft); margin-top: 6px; }
+
+        form { margin-top: 20px; }
+
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: .95rem;
+            margin-bottom: 8px;
+        }
+
+        .row { display: flex; gap: 10px; }
+
+        input[type="date"] {
+            flex: 1;
+            min-width: 0;
+            font: 600 1.05rem 'Nunito Sans', sans-serif;
+            color: var(--plum);
+            padding: 12px 14px;
+            border-radius: 16px;
+            border: 2px dashed var(--lilac);
+            background: var(--white);
+        }
+        input[type="date"]:focus { outline: none; border-color: var(--plum-soft); border-style: solid; }
+
+        .go {
+            border: 0;
+            border-radius: 16px;
+            padding: 0 18px;
+            font: 700 1rem 'Nunito Sans', sans-serif;
+            color: #fff;
+            background: var(--plum);
+            cursor: pointer;
+        }
+        .go:hover { background: #2F2147; }
+
+        .error {
+            margin-top: 10px;
+            color: #B42318;
+            font-weight: 600;
+            font-size: .9rem;
+        }
+
+        .result { margin-top: 24px; }
+        .result[hidden], .error[hidden] { display: none; }
+
+        /* Asosiy raqam */
+        .now {
+            text-align: center;
+            padding: 22px 16px 18px;
+            border-radius: 26px;
+            background: var(--lavender);
+        }
+        .now .label { font-weight: 700; color: var(--plum-soft); font-size: .9rem; }
+        .now .big {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: 3.4rem;
+            line-height: 1;
+            margin-top: 6px;
+        }
+        .now .big small { font-size: 1.3rem; font-weight: 500; }
+        .now .exact { margin-top: 8px; font-weight: 600; }
+        .now .tri {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--white);
+            font-size: .85rem;
+            font-weight: 700;
+        }
+
+        /* 40 haftalik chiziq */
+        .track { margin-top: 22px; }
+        .bar {
+            position: relative;
+            height: 14px;
+            border-radius: 999px;
+            background: var(--lavender);
+        }
+        .bar .done {
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--lilac), #B6A2E0);
+        }
+        .bar .band {
+            position: absolute;
+            top: -4px; bottom: -4px;
+            border-radius: 6px;
+            background: rgba(244, 169, 138, .45);
+            border: 1.5px solid #F4A98A;
+        }
+        .bar .dot {
+            position: absolute;
+            top: 50%;
+            width: 24px; height: 24px;
+            margin: -12px 0 0 -12px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 4px solid var(--plum);
+            box-shadow: 0 2px 6px rgba(62, 44, 92, .35);
+        }
+        .scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: .75rem;
+            font-weight: 700;
+            color: #9A8FB0;
+        }
+        .legend {
+            margin-top: 6px;
+            font-size: .8rem;
+            color: var(--plum-soft);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .legend i {
+            display: inline-block;
+            width: 14px; height: 10px;
+            border-radius: 3px;
+            background: rgba(244, 169, 138, .45);
+            border: 1.5px solid #F4A98A;
+        }
+
+        /* Kartochkalar */
+        .tiles { display: grid; gap: 10px; margin-top: 20px; }
+        .tile {
+            padding: 14px 16px;
+            border-radius: 20px;
+            background: var(--peach-bg);
+        }
+        .tile.mint { background: var(--mint-bg); }
+        .tile .k { font-size: .85rem; font-weight: 700; color: var(--plum-soft); }
+        .tile .v {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: 1.35rem;
+            line-height: 1.25;
+            margin-top: 2px;
+        }
+        .tile .s { font-size: .9rem; margin-top: 2px; }
+        .tile .now-badge[hidden] { display: none; }
+        .tile .now-badge {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: #F4A98A;
+            color: #fff;
+            font-size: .8rem;
+            font-weight: 700;
+        }
+
+        /* Skriningalar ro'yxati */
+        h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: 1.15rem;
+            margin-top: 24px;
+        }
+        .plan { list-style: none; padding: 0; margin-top: 10px; display: grid; gap: 8px; }
+        .plan li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 16px;
+            border: 2px dashed var(--lilac);
+            font-size: .92rem;
+        }
+        .plan li b { display: block; }
+        .plan li .when { text-align: right; font-weight: 600; color: var(--plum-soft); white-space: nowrap; }
+        .plan li.past { opacity: .5; }
+        .plan li.current { border-style: solid; border-color: #F4A98A; background: var(--peach-bg); }
+        .plan li.next { border-style: solid; border-color: var(--plum-soft); }
+
+        .cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+            padding: 13px;
+            border-radius: 18px;
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            background: var(--telegram);
+            box-shadow: 0 8px 18px -10px rgba(62, 44, 92, .6);
+        }
+        .cta svg { width: 20px; height: 20px; }
+        .cta.call { background: var(--plum); margin-top: 10px; }
+
+        .note {
+            margin-top: 18px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: var(--lavender);
+            font-size: .82rem;
+            color: var(--plum-soft);
+        }
+
+        a:focus-visible, button:focus-visible, input:focus-visible {
+            outline: 3px solid var(--plum);
+            outline-offset: 2px;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #9A8FB0;
+        }
+
+        @media (max-width: 380px) {
+            .card { padding: 26px 16px 20px; border-radius: 28px; }
+            h1 { font-size: 1.5rem; }
+            .now .big { font-size: 2.9rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <div class="lang" role="group" aria-label="Til / Язык">
+        <button type="button" data-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+
+    <a class="back" href="/" data-i18n="back">← Asosiy sahifa</a>
+
+    <!-- QORALAMA: Asila Abdumajidovna matn va haftalarni tasdiqlagach shu blokni o'chiring -->
+    <p class="draft" style="margin-top:14px" data-i18n="draft">Qoralama — shifokor tasdig'i kutilmoqda</p>
+
+    <h1 data-i18n="h1">Homiladorlik haftasi kalkulyatori</h1>
+    <p class="lead" data-i18n="lead">Oxirgi hayz boshlangan kunni kiriting — hozir nechanchi haftada ekaningiz, tug'ishning taxminiy sanasi va keyingi skrining vaqtini ko'rsatamiz.</p>
+
+    <form id="form" novalidate>
+        <label for="lmp" data-i18n="label">Oxirgi hayzning birinchi kuni</label>
+        <div class="row">
+            <input type="date" id="lmp" name="lmp" required>
+            <button type="submit" class="go" data-i18n="go">Hisoblash</button>
+        </div>
+        <p class="error" id="error" role="alert" hidden></p>
+    </form>
+
+    <section class="result" id="result" hidden aria-live="polite">
+
+        <div class="now">
+            <div class="label" data-i18n="nowLabel">Siz hozir</div>
+            <div class="big"><span id="weekNum">–</span><small data-i18n="weekSuffix">-haftadasiz</small></div>
+            <div class="exact" id="exact"></div>
+            <div class="tri" id="tri"></div>
+        </div>
+
+        <div class="track" aria-hidden="true">
+            <div class="bar" id="bar"><div class="done" id="done"></div></div>
+            <div class="scale"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
+            <div class="legend"><i></i><span data-i18n="legend">skrining vaqtlari</span></div>
+        </div>
+
+        <div class="tiles">
+            <div class="tile mint">
+                <div class="k" data-i18n="eddLabel">Tug'ishning taxminiy sanasi</div>
+                <div class="v" id="edd"></div>
+                <div class="s" id="left"></div>
+            </div>
+            <div class="tile" id="nextTile">
+                <div class="k" data-i18n="nextLabel">Keyingi skrining</div>
+                <div class="v" id="nextName"></div>
+                <div class="s" id="nextWhen"></div>
+                <span class="now-badge" id="nextNow" hidden data-i18n="nowBadge">Hozir aynan shu vaqt!</span>
+            </div>
+        </div>
+
+        <h2 data-i18n="planTitle">Skrininglar rejasi</h2>
+        <ul class="plan" id="plan"></ul>
+
+        <a class="cta" href="https://t.me/asila_abdumajidovna" target="_blank" rel="noopener" data-goal="calc_telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm4.96 7.22c.1 0 .32.02.47.14.12.1.15.23.17.33.02.09.04.3.02.47-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.07-1.22-.46-1.9-.9-1.05-.7-1.65-1.13-2.67-1.8-1.19-.78-.42-1.21.26-1.91.17-.19 3.24-2.98 3.3-3.23 0-.03.02-.15-.05-.21-.07-.06-.18-.04-.25-.03-.1.03-1.8 1.14-5.06 3.35-.48.33-.91.49-1.3.48-.43-.01-1.25-.24-1.87-.44-.75-.25-1.35-.37-1.3-.79.03-.22.33-.44.9-.66 3.5-1.53 5.83-2.53 7-3.02 3.33-1.38 4.02-1.62 4.47-1.63z"/></svg>
+            <span data-i18n="ctaTg">Skriningga Telegram orqali yozilish</span>
+        </a>
+        <a class="cta call" href="tel:+998995835955" data-goal="calc_call">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+            <span data-i18n="ctaCall">Qo'ng'iroq qilish</span>
+        </a>
+    </section>
+
+    <p class="note" data-i18n="note">Natija taxminiy va 28 kunlik muntazam hayz sikliga asoslangan. Aniq muddatni UZI tekshiruvi va shifokor belgilaydi. Kiritilgan sana faqat sizning telefoningizda saqlanadi.</p>
+
+    <footer>© <span id="year">2026</span> Asila Abdumajidovna</footer>
+</main>
+
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ================================================================
+       TIBBIY MA'LUMOT — Asila Abdumajidovna tasdiqlashi kerak.
+       Haftalar homiladorlik muddati (oxirgi hayzdan boshlab) bo'yicha.
+       from — oyna boshlanadigan hafta (from+0 kun),
+       to   — oyna tugaydigan hafta (to+0 kun, shu kun ham kiradi).
+       ================================================================ */
+    var PREGNANCY_DAYS = 280;           // 40 hafta (Negele qoidasi)
+    var SCREENINGS = [
+        { from: 11, to: 14, uz: '1-skrining', ru: '1-й скрининг' },
+        { from: 18, to: 21, uz: '2-skrining', ru: '2-й скрининг' },
+        { from: 30, to: 34, uz: '3-skrining', ru: '3-й скрининг' }
+    ];
+    // Trimestrlar: 1-trimestr 0–13 hafta, 2-trimestr 14–27, 3-trimestr 28+
+    var TRIMESTER_STARTS = [0, 14, 28];
+
+    var TEXT = {
+        uz: {
+            title: 'Homiladorlik haftasi kalkulyatori | Asila Abdumajidovna',
+            back: '← Asosiy sahifa',
+            draft: 'Qoralama — shifokor tasdig‘i kutilmoqda',
+            h1: 'Homiladorlik haftasi kalkulyatori',
+            lead: 'Oxirgi hayz boshlangan kunni kiriting — hozir nechanchi haftada ekaningiz, tug‘ishning taxminiy sanasi va keyingi skrining vaqtini ko‘rsatamiz.',
+            label: 'Oxirgi hayzning birinchi kuni',
+            go: 'Hisoblash',
+            nowLabel: 'Siz hozir',
+            weekSuffix: '-haftadasiz',
+            legend: 'skrining vaqtlari',
+            eddLabel: 'Tug‘ishning taxminiy sanasi',
+            nextLabel: 'Keyingi skrining',
+            nowBadge: 'Hozir aynan shu vaqt!',
+            planTitle: 'Skrininglar rejasi',
+            ctaTg: 'Skriningga Telegram orqali yozilish',
+            ctaCall: 'Qo‘ng‘iroq qilish',
+            note: 'Natija taxminiy va 28 kunlik muntazam hayz sikliga asoslangan. Aniq muddatni UZI tekshiruvi va shifokor belgilaydi. Kiritilgan sana faqat sizning telefoningizda saqlanadi.',
+            months: ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],
+            dateFmt: function (d, m, y) { return d + '-' + m + ', ' + y; },
+            exact: function (w, d) { return w + ' hafta ' + d + ' kun'; },
+            tri: function (n) { return n + '-trimestr'; },
+            left: function (n) { return n > 0 ? 'Yana ' + n + ' kun qoldi' : (n === 0 ? 'Bugun!' : 'Taxminiy sana ' + (-n) + ' kun oldin o‘tgan'); },
+            weeks: function (a, b) { return a + '–' + b + ' hafta'; },
+            range: function (a, b) { return a + ' — ' + b; },
+            inDays: function (n) { return n + ' kundan keyin boshlanadi'; },
+            untilEnd: function (n) { return 'Muddat tugashiga ' + n + ' kun qoldi'; },
+            allDone: 'Rejadagi skrininglar o‘tdi',
+            allDoneSub: 'Keyingi tekshiruvlar bo‘yicha shifokoringiz tavsiyasiga amal qiling.',
+            errEmpty: 'Iltimos, sanani kiriting.',
+            errFuture: 'Sana kelajakda bo‘lishi mumkin emas.',
+            errOld: 'Bu sanadan 44 haftadan ko‘p vaqt o‘tgan. Sanani tekshiring.'
+        },
+        ru: {
+            title: 'Калькулятор срока беременности | Asila Abdumajidovna',
+            back: '← Главная',
+            draft: 'Черновик — ожидает подтверждения врача',
+            h1: 'Калькулятор срока беременности',
+            lead: 'Укажите первый день последних месячных — покажем текущую неделю беременности, предполагаемую дату родов и когда следующий скрининг.',
+            label: 'Первый день последних месячных',
+            go: 'Рассчитать',
+            nowLabel: 'Сейчас у вас',
+            weekSuffix: '-я неделя',
+            legend: 'время скринингов',
+            eddLabel: 'Предполагаемая дата родов',
+            nextLabel: 'Следующий скрининг',
+            nowBadge: 'Самое время сейчас!',
+            planTitle: 'План скринингов',
+            ctaTg: 'Записаться на скрининг в Telegram',
+            ctaCall: 'Позвонить',
+            note: 'Результат приблизительный и рассчитан для регулярного цикла 28 дней. Точный срок определяют УЗИ и врач. Введённая дата хранится только на вашем телефоне.',
+            months: ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+            dateFmt: function (d, m, y) { return d + ' ' + m + ' ' + y; },
+            exact: function (w, d) { return w + ' нед. ' + d + ' дн.'; },
+            tri: function (n) { return n + '-й триместр'; },
+            left: function (n) { return n > 0 ? 'Осталось ' + n + ' дн.' : (n === 0 ? 'Сегодня!' : 'Предполагаемая дата прошла ' + (-n) + ' дн. назад'); },
+            weeks: function (a, b) { return a + '–' + b + ' нед.'; },
+            range: function (a, b) { return a + ' — ' + b; },
+            inDays: function (n) { return 'Начнётся через ' + n + ' дн.'; },
+            untilEnd: function (n) { return 'До конца срока ' + n + ' дн.'; },
+            allDone: 'Плановые скрининги пройдены',
+            allDoneSub: 'Дальнейшие обследования — по рекомендации вашего врача.',
+            errEmpty: 'Пожалуйста, укажите дату.',
+            errFuture: 'Дата не может быть в будущем.',
+            errOld: 'С этой даты прошло больше 44 недель. Проверьте дату.'
+        }
+    };
+
+    var lang = 'uz';
+    var DAY = 86400000;
+
+    // Sanalar UTC yarim tunda — soat mintaqasi va yozgi vaqt xatolarisiz
+    function parseISO(s) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+        return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null;
+    }
+    function todayUTC() {
+        var n = new Date();
+        return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+    }
+    function toISO(t) { return new Date(t).toISOString().slice(0, 10); }
+    function fmt(t) {
+        var d = new Date(t), L = TEXT[lang];
+        return L.dateFmt(d.getUTCDate(), L.months[d.getUTCMonth()], d.getUTCFullYear());
+    }
+    function fmtShort(t) {
+        var d = new Date(t), L = TEXT[lang];
+        return lang === 'ru' ? d.getUTCDate() + ' ' + L.months[d.getUTCMonth()] : d.getUTCDate() + '-' + L.months[d.getUTCMonth()];
+    }
+
+    var $ = function (id) { return document.getElementById(id); };
+    var lastLmp = null;
+
+    function showError(msg) {
+        $('error').textContent = msg;
+        $('error').hidden = false;
+        $('result').hidden = true;
+    }
+
+    function render(lmp) {
+        var L = TEXT[lang];
+        var today = todayUTC();
+        var days = Math.round((today - lmp) / DAY);
+
+        if (days < 0) return showError(L.errFuture);
+        if (days > 44 * 7) return showError(L.errOld);
+        $('error').hidden = true;
+        lastLmp = lmp;
+
+        var w = Math.floor(days / 7), d = days % 7;
+        var tri = TRIMESTER_STARTS.filter(function (s) { return w >= s; }).length;
+        var edd = lmp + PREGNANCY_DAYS * DAY;
+
+        $('weekNum').textContent = w + 1;
+        $('exact').textContent = L.exact(w, d);
+        $('tri').textContent = L.tri(tri);
+        $('edd').textContent = fmt(edd);
+        $('left').textContent = L.left(Math.round((edd - today) / DAY));
+
+        // Chiziq
+        var pct = function (dd) { return Math.min(100, Math.max(0, dd / PREGNANCY_DAYS * 100)); };
+        var bar = $('bar');
+        bar.querySelectorAll('.band, .dot').forEach(function (el) { el.remove(); });
+        $('done').style.width = pct(days) + '%';
+        SCREENINGS.forEach(function (s) {
+            var b = document.createElement('div');
+            b.className = 'band';
+            b.style.left = pct(s.from * 7) + '%';
+            b.style.width = (pct(s.to * 7) - pct(s.from * 7)) + '%';
+            bar.appendChild(b);
+        });
+        var dot = document.createElement('div');
+        dot.className = 'dot';
+        dot.style.left = pct(days) + '%';
+        bar.appendChild(dot);
+
+        // Skrininglar
+        var plan = $('plan');
+        plan.innerHTML = '';
+        var next = null;
+        SCREENINGS.forEach(function (s) {
+            var start = lmp + s.from * 7 * DAY, end = lmp + s.to * 7 * DAY;
+            var state = days > s.to * 7 ? 'past' : (days >= s.from * 7 ? 'current' : 'future');
+            if (!next && state !== 'past') { next = { s: s, start: start, end: end, state: state }; if (state === 'future') state = 'next'; }
+            var li = document.createElement('li');
+            li.className = state;
+            li.innerHTML = '<span><b></b><span class="w"></span></span><span class="when"></span>';
+            li.querySelector('b').textContent = s[lang];
+            li.querySelector('.w').textContent = L.weeks(s.from, s.to);
+            li.querySelector('.when').textContent = L.range(fmtShort(start), fmtShort(end));
+            plan.appendChild(li);
+        });
+
+        if (next) {
+            $('nextName').textContent = next.s[lang] + ' · ' + L.weeks(next.s.from, next.s.to);
+            var line = L.range(fmt(next.start), fmt(next.end)) + '. ';
+            line += next.state === 'current'
+                ? L.untilEnd(Math.round((next.end - today) / DAY))
+                : L.inDays(Math.round((next.start - today) / DAY));
+            $('nextWhen').textContent = line;
+            $('nextNow').hidden = next.state !== 'current';
+        } else {
+            $('nextName').textContent = L.allDone;
+            $('nextWhen').textContent = L.allDoneSub;
+            $('nextNow').hidden = true;
+        }
+
+        $('result').hidden = false;
+    }
+
+    function calculate(track) {
+        var val = $('lmp').value;
+        var lmp = parseISO(val);
+        if (lmp === null) return showError(TEXT[lang].errEmpty);
+        try { localStorage.setItem('lmp', val); } catch (e) {}
+        render(lmp);
+        if (track && !$('result').hidden) {
+            goal('calc_done');
+            $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    $('form').addEventListener('submit', function (e) { e.preventDefault(); calculate(true); });
+    $('lmp').max = toISO(todayUTC());
+
+    // ---- Til ----
+    function setLang(l, track) {
+        if (!TEXT[l]) l = 'uz';
+        lang = l;
+        var t = TEXT[l];
+        document.documentElement.lang = l;
+        document.title = t.title;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            el.textContent = t[el.dataset.i18n];
+        });
+        document.querySelectorAll('.lang button').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b.dataset.lang === l));
+        });
+        try { localStorage.setItem('lang', l); } catch (e) {}
+        if (lastLmp !== null) render(lastLmp);
+        else if (!$('error').hidden) calculate(false);
+        if (track) goal('lang_' + l);
+    }
+
+    document.querySelectorAll('.lang button').forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.dataset.lang, true); });
+    });
+
+    // ---- Metrika ----
+    function goal(name) {
+        if (window.ym) ym(METRIKA_ID, 'reachGoal', name);
+    }
+    document.querySelectorAll('[data-goal]').forEach(function (el) {
+        el.addEventListener('click', function () { goal(el.dataset.goal); });
+    });
+
+    // ---- Boshlash: til va saqlangan sana ----
+    (function () {
+        var q = new URLSearchParams(location.search);
+        var saved = null, savedLmp = null;
+        try { saved = localStorage.getItem('lang'); savedLmp = localStorage.getItem('lmp'); } catch (e) {}
+        var browser = (navigator.language || '').slice(0, 2) === 'ru' ? 'ru' : 'uz';
+        setLang(q.get('lang') || saved || browser, false);
+
+        var start = q.get('lmp') || savedLmp;
+        if (parseISO(start) !== null) {
+            $('lmp').value = start;
+            calculate(false);
+        }
+    })();
+</script>
+
+</body>
+</html>

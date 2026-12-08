@@ -1180,9 +1180,9 @@
 
             <div class="cal" id="cal" role="dialog" aria-labelledby="calMonth" hidden>
                 <div class="cal-head">
-                    <button type="button" class="cal-nav" id="calPrev" data-i18n-aria="prevMonth" aria-label="Предыдущий месяц">‹</button>
+                    <button type="button" class="cal-nav" id="calPrev" data-goal="calc_month_nav" data-i18n-aria="prevMonth" aria-label="Предыдущий месяц">‹</button>
                     <div class="cal-month" id="calMonth" aria-live="polite"></div>
-                    <button type="button" class="cal-nav" id="calNext" data-i18n-aria="nextMonth" aria-label="Следующий месяц">›</button>
+                    <button type="button" class="cal-nav" id="calNext" data-goal="calc_month_nav" data-i18n-aria="nextMonth" aria-label="Следующий месяц">›</button>
                 </div>
                 <div class="cal-week" id="calWeek" aria-hidden="true"></div>
                 <div class="cal-grid" id="calGrid"></div>
@@ -1734,6 +1734,10 @@
 
     document.querySelectorAll('[data-goal]').forEach(function (el) {
         el.addEventListener('click', function () { goal(el.dataset.goal); });
+    });
+
+    document.querySelectorAll('.faq details').forEach(function (d, i) {
+        d.addEventListener('toggle', function () { if (d.open) goal('faq_' + (i + 1)); });
     });
 
     // ---- Boshlash: avval kiritilgan sana ----

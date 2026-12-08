@@ -22,3 +22,28 @@
   to = "/"
   status = 404
   force = true
+
+# Eski sahifa va yordamchi skriptlar ham yopiq
+[[redirects]]
+  from = "/old.html"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/old"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/*"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools"
+  to = "/"
+  status = 404
+  force = true

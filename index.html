@@ -1283,13 +1283,17 @@
         }
     }
 
-    $('lmpField').addEventListener('click', function () { openCal($('cal').hidden); });
+    $('lmpField').addEventListener('click', function () {
+        if ($('cal').hidden) goal('calc_date_open');
+        openCal($('cal').hidden);
+    });
     $('calPrev').addEventListener('click', function () { shown = addMonths(shown, -1); drawCalendar(); });
     $('calNext').addEventListener('click', function () { shown = addMonths(shown, 1); drawCalendar(); });
     $('calGrid').addEventListener('click', function (e) {
         var b = e.target.closest('button');
         if (!b || b.disabled) return;
         selected = +b.dataset.t;
+        goal('calc_date_pick');
         $('calcError').hidden = true;
         $('calcResult').hidden = true;      // yangi sana — natija "Hisoblash" bosilgach chiqadi
         updateField();
@@ -1390,7 +1394,8 @@
 
     $('calcGo').addEventListener('click', function () {
         openCal(false);
-        if (selected === null) return showError(TEXT[lang].errEmpty);
+        goal('calc_click');
+        if (selected === null) { goal('calc_error'); return showError(TEXT[lang].errEmpty); }
         try { localStorage.setItem('lmp', toISO(selected)); } catch (e) {}
         render();
         goal('calc_done');
